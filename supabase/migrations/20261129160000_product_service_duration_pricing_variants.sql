@@ -60,6 +60,7 @@ USING (
     OR mm_private.has_business_permission(business_id, 'inventory.manage'::text, (SELECT auth.uid()))
     OR mm_private.has_business_permission(business_id, 'sales.view'::text, (SELECT auth.uid()))
     OR mm_private.has_business_permission(business_id, 'sales.create'::text, (SELECT auth.uid()))
+    OR mm_private.has_business_permission(business_id, 'pos.cash_bill.create'::text, (SELECT auth.uid()))
   )
 );
 
