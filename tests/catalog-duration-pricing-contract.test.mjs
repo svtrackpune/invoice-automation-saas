@@ -38,7 +38,7 @@ test('quotation duration selection changes the complete unit price, never quanti
   assert.match(quote, /const base=Number\(l\.quantity\|\|0\)\*Number\(l\.unit_price\|\|0\)/);
   assert.match(quote, /convert_quotation_to_invoice/);
   const quoteSelector = quote.slice(quote.indexOf('const selectVariant'), quote.indexOf('const totals'));
-  assert.doesNotMatch(quoteSelector, /quantity\\s*:/);
+  assert.doesNotMatch(quoteSelector, /quantity\s*:/);
 });
 
 test('invoice duration selection changes price without changing quantity', async () => {
@@ -48,6 +48,8 @@ test('invoice duration selection changes price without changing quantity', async
   assert.match(invoice, /Plan duration:/);
   assert.match(invoice, /Select a duration \/ pricing option for every item that has variants/);
   assert.match(invoice, /const base=Number\(line\.quantity\|\|0\)\*Number\(line\.unit_price\|\|0\)/);
+  const invoiceSelector = invoice.slice(invoice.indexOf('const selectVariant'), invoice.indexOf('const onItemCreated'));
+  assert.doesNotMatch(invoiceSelector, /quantity\s*:/);
 });
 
 test('Cash Bill POS stores the duration price and prints the selected option', async () => {
@@ -58,7 +60,7 @@ test('Cash Bill POS stores the duration price and prints the selected option', a
   assert.match(cashBill, /Plan duration:/);
   assert.match(cashBill, /variant_label/);
   const posVariantHandler = cashBill.slice(cashBill.indexOf("if(k==='variant_label')"), cashBill.indexOf("if(k==='product_service_id')", cashBill.indexOf("if(k==='variant_label')")));
-  assert.doesNotMatch(posVariantHandler, /quantity\\s*:/);
+  assert.doesNotMatch(posVariantHandler, /quantity\s*:/);
   assert.match(cashBill, /l\.variant_label\?' - '\+l\.variant_label/);
   assert.match(pos, /Duration \/ pricing option/);
   assert.match(pos, /priceVariants/);
