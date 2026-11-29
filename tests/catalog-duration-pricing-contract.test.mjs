@@ -16,6 +16,8 @@ test('duration pricing variants are tenant-scoped, independently priced catalogu
   assert.match(sql, /public\.set_updated_at\(\)/);
   assert.match(sql, /inventory\.manage/);
   assert.match(sql, /sales\.create/);
+  assert.match(sql, /REVOKE ALL ON TABLE public\.product_service_price_variants FROM anon, public, authenticated/);
+  assert.match(sql, /GRANT SELECT, INSERT, UPDATE ON TABLE public\.product_service_price_variants TO authenticated/);
 
   const catalogue = await read('app/next-workspace/items/page.tsx');
   assert.match(catalogue, /Duration \/ pricing variants/);
