@@ -37,6 +37,8 @@ test('quotation duration selection changes the complete unit price, never quanti
   assert.match(quote, /Select a duration \/ pricing option for every item that has variants/);
   assert.match(quote, /const base=Number\(l\.quantity\|\|0\)\*Number\(l\.unit_price\|\|0\)/);
   assert.match(quote, /convert_quotation_to_invoice/);
+  const quoteSelector = quote.slice(quote.indexOf('const selectVariant'), quote.indexOf('const totals'));
+  assert.doesNotMatch(quoteSelector, /quantity\\s*:/);
 });
 
 test('invoice duration selection changes price without changing quantity', async () => {
