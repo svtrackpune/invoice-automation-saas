@@ -31,7 +31,7 @@ BEFORE UPDATE ON public.product_service_price_variants
 FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
 
 ALTER TABLE public.product_service_price_variants ENABLE ROW LEVEL SECURITY;
-REVOKE ALL ON TABLE public.product_service_price_variants FROM anon, public;
+REVOKE ALL ON TABLE public.product_service_price_variants FROM anon, public, authenticated;
 GRANT SELECT, INSERT, UPDATE ON TABLE public.product_service_price_variants TO authenticated;
 GRANT ALL ON TABLE public.product_service_price_variants TO service_role;
 
