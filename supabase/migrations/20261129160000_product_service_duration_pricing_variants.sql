@@ -3,7 +3,7 @@ BEGIN;
 CREATE TABLE IF NOT EXISTS public.product_service_price_variants (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   business_id uuid NOT NULL REFERENCES public.businesses(id) ON DELETE CASCADE,
-  product_service_id uuid NOT NULL REFERENCES public.products_services(id) ON DELETE CASCADE,
+  product_service_id uuid NOT NULL,
   label text NOT NULL,
   duration_value integer NOT NULL CHECK (duration_value > 0),
   duration_unit text NOT NULL CHECK (duration_unit IN ('day','week','month','year')),
@@ -13,37 +13,17 @@ CREATE TABLE IF NOT EXISTS public.product_service_price_variants (
   created_at timestamptz NOT NULL DEFAULT now(),
   updated_at timestamptz NOT NULL DEFAULT now(),
   CONSTRAINT product_service_price_variants_label_nonempty CHECK (btrim(label) <> ''),
-  CONSTRAINT product_service_price_variants_product_label_unique UNIQUE (product_service_id, label)
+  CONSTRAINT product_service_price_variants_product_label_unique UNIQUE (product_service_id, label),
+  CONSTRAINT product_service_price_variants_product_tenant_fk
+    FOREIGN KEY (business_id, product_service_id)
+    REFERENCES public.products_services(business_id, id) ON DELETE CASCADE
 );
+
+CREATE UNIQUE INDEX IF NOT EXISTS idx_product_service_price_variants_product_label_ci
+  ON public.product_service_price_variants (product_service_id, lower(label));
 
 CREATE INDEX IF NOT EXISTS idx_product_service_price_variants_business_product
   ON public.product_service_price_variants (business_id, product_service_id, is_active, sort_order);
-
-CREATE OR REPLACE FUNCTION public.guard_product_service_price_variant_tenant()
-RETURNS trigger
-LANGUAGE plpgsql
-SET search_path = public
-AS $$
-BEGIN
-  IF NOT EXISTS (
-    SELECT 1 FROM public.products_services ps
-    WHERE ps.id = NEW.product_service_id
-      AND ps.business_id = NEW.business_id
-  ) THEN
-    RAISE EXCEPTION 'Price variant product does not belong to this business';
-  END IF;
-  NEW.label := btrim(NEW.label);
-  NEW.updated_at := now();
-  RETURN NEW;
-END;
-$$;
-
-DROP TRIGGER IF EXISTS trg_guard_product_service_price_variant_tenant
-  ON public.product_service_price_variants;
-CREATE TRIGGER trg_guard_product_service_price_variant_tenant
-BEFORE INSERT OR UPDATE
-ON public.product_service_price_variants
-FOR EACH ROW EXECUTE FUNCTION public.guard_product_service_price_variant_tenant();
 
 ALTER TABLE public.product_service_price_variants ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON TABLE public.product_service_price_variants FROM anon, public;
