@@ -5,6 +5,7 @@ const DIRECT_BUSINESS_TABLES = [
   "customers",
   "vendors",
   "products_services",
+  "product_service_price_variants",
   "accounts",
   "tax_rates",
   "invoices",
