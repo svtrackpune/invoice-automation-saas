@@ -20,6 +20,8 @@ test('duration pricing variants are tenant-scoped, independently priced catalogu
   assert.match(catalogue, /complete selling price/i);
   assert.match(catalogue, /product_service_price_variants/);
   assert.match(catalogue, /Deactivate/);
+  const exportSource = await read('lib/business-data-export.ts');
+  assert.match(exportSource, /\"product_service_price_variants\"/);
 });
 
 test('quotation duration selection changes the complete unit price, never quantity', async () => {
