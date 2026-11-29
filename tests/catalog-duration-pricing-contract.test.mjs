@@ -57,6 +57,8 @@ test('Cash Bill POS stores the duration price and prints the selected option', a
   assert.match(cashBill, /create_cash_bill/);
   assert.match(cashBill, /Plan duration:/);
   assert.match(cashBill, /variant_label/);
+  const posVariantHandler = cashBill.slice(cashBill.indexOf("if(k==='variant_label')"), cashBill.indexOf("if(k==='product_service_id')", cashBill.indexOf("if(k==='variant_label')")));
+  assert.doesNotMatch(posVariantHandler, /quantity\\s*:/);
   assert.match(cashBill, /l\.variant_label\?' - '\+l\.variant_label/);
   assert.match(pos, /Duration \/ pricing option/);
   assert.match(pos, /priceVariants/);
