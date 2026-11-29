@@ -25,6 +25,11 @@ CREATE UNIQUE INDEX IF NOT EXISTS idx_product_service_price_variants_product_lab
 CREATE INDEX IF NOT EXISTS idx_product_service_price_variants_business_product
   ON public.product_service_price_variants (business_id, product_service_id, is_active, sort_order);
 
+DROP TRIGGER IF EXISTS trg_product_service_price_variants_updated_at ON public.product_service_price_variants;
+CREATE TRIGGER trg_product_service_price_variants_updated_at
+BEFORE UPDATE ON public.product_service_price_variants
+FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
+
 ALTER TABLE public.product_service_price_variants ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON TABLE public.product_service_price_variants FROM anon, public;
 GRANT SELECT, INSERT, UPDATE ON TABLE public.product_service_price_variants TO authenticated;
