@@ -10,8 +10,9 @@ test('duration pricing variants are tenant-scoped, independently priced catalogu
   assert.match(sql, /CREATE TABLE IF NOT EXISTS public\.product_service_price_variants/);
   assert.match(sql, /duration_value integer NOT NULL CHECK \(duration_value > 0\)/);
   assert.match(sql, /sales_price numeric\(14,2\) NOT NULL CHECK \(sales_price >= 0\)/);
-  assert.match(sql, /guard_product_service_price_variant_tenant/);
-  assert.match(sql, /ps\.business_id = NEW\.business_id/);
+  assert.match(sql, /product_service_price_variants_product_tenant_fk/);
+  assert.match(sql, /FOREIGN KEY \(business_id, product_service_id\)/);
+  assert.match(sql, /lower\(label\)/);
   assert.match(sql, /inventory\.manage/);
   assert.match(sql, /sales\.create/);
 
