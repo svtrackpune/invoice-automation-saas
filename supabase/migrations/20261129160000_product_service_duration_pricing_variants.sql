@@ -41,7 +41,7 @@ $$;
 DROP TRIGGER IF EXISTS trg_guard_product_service_price_variant_tenant
   ON public.product_service_price_variants;
 CREATE TRIGGER trg_guard_product_service_price_variant_tenant
-BEFORE INSERT OR UPDATE OF business_id, product_service_id, label
+BEFORE INSERT OR UPDATE
 ON public.product_service_price_variants
 FOR EACH ROW EXECUTE FUNCTION public.guard_product_service_price_variant_tenant();
 
