@@ -6,7 +6,7 @@ const root = new URL('../', import.meta.url);
 const read = (p) => readFile(new URL(p, root), 'utf8');
 
 test('duration pricing variants are tenant-scoped, independently priced catalogue records', async () => {
-  const sql = await read('supabase/migrations/20261129102934_product_service_duration_pricing_variants.sql');
+  const sql = await read('supabase/migrations/20261129103550_product_service_duration_pricing_variants.sql');
   assert.match(sql, /CREATE TABLE IF NOT EXISTS public\.product_service_price_variants/);
   assert.match(sql, /duration_value integer NOT NULL CHECK \(duration_value > 0\)/);
   assert.match(sql, /sales_price numeric\(14,2\) NOT NULL CHECK \(sales_price >= 0\)/);
