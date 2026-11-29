@@ -13,6 +13,7 @@ test('duration pricing variants are tenant-scoped, independently priced catalogu
   assert.match(sql, /product_service_price_variants_product_tenant_fk/);
   assert.match(sql, /FOREIGN KEY \(business_id, product_service_id\)/);
   assert.match(sql, /lower\(label\)/);
+  assert.match(sql, /public\.set_updated_at\(\)/);
   assert.match(sql, /inventory\.manage/);
   assert.match(sql, /sales\.create/);
 
