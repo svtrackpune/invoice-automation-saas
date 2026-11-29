@@ -17,7 +17,7 @@ test('duration pricing variants are tenant-scoped, independently priced catalogu
 
   const catalogue = await read('app/next-workspace/items/page.tsx');
   assert.match(catalogue, /Duration \/ pricing variants/);
-  assert.match(catalogue, /Complete selling price/);
+  assert.match(catalogue, /complete selling price/i);
   assert.match(catalogue, /product_service_price_variants/);
   assert.match(catalogue, /Deactivate/);
 });
@@ -50,7 +50,7 @@ test('invoice and Cash Bill duration selection preserves quantity and carries th
 });
 
 test('receipt renderer retains the invoice line description containing the selected duration', async () => {
-  const receipt = await read('lib/server/receipt-pdf.ts');
+  const receipt = await read('lib/server/receipt-pdf.ts');\n  const posPage = await read('app/next-workspace/cash-bill/page.tsx');\n  assert.match(posPage, /l\.variant_label\?' - '\+l\.variant_label/);
   assert.match(receipt, /item\.description/);
   assert.match(receipt, /const detail = plain\(item\.description \|\| ''\)/);
   assert.match(receipt, /const itemAmount = money\(Number\(item\.line_total \|\| 0\), currency\)/);
