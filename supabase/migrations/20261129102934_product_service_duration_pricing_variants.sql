@@ -13,7 +13,6 @@ CREATE TABLE IF NOT EXISTS public.product_service_price_variants (
   created_at timestamptz NOT NULL DEFAULT now(),
   updated_at timestamptz NOT NULL DEFAULT now(),
   CONSTRAINT product_service_price_variants_label_nonempty CHECK (btrim(label) <> ''),
-  CONSTRAINT product_service_price_variants_product_label_unique UNIQUE (product_service_id, label),
   CONSTRAINT product_service_price_variants_product_tenant_fk
     FOREIGN KEY (business_id, product_service_id)
     REFERENCES public.products_services(business_id, id) ON DELETE CASCADE
